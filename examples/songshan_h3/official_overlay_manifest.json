@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "profile": "official-fl2va-768x928-50steps-v1",
+  "official_spec": {
+    "width": 768,
+    "height": 928,
+    "steps": 50,
+    "num_frames": 124,
+    "seed": 42,
+    "fps": 24
+  },
+  "source_provenance": {
+    "upstream_repository": "https://github.com/InfiniTensor/InfiniLM",
+    "upstream_commit": "65deb91f840ebaef752d028fad2f3217ce0950f4",
+    "upstream_raw_verified": true,
+    "entry": "examples/minimax_h3.py",
+    "entry_sha256_lf": "d744878f26759bc090a3e2ed2650f9f503dc717efafe50ddf4336b93f179f69d",
+    "first_frame_sha256": "1e71abf29876f248088a11211a350ed3d26a0c68aa34f6e45738771eb2d45a22",
+    "official_profile": {
+      "width": 768,
+      "height": 928,
+      "steps": 50,
+      "num_frames": 124,
+      "seed": 42
+    }
+  },
+  "files": {
+    "runtime/h3_runtime_handoff.py": {
+      "sha256": "4eff95b8bbcda279d3834ce040c732d51d8fa4ea70a598b0be2f713c1a4504c9",
+      "bytes": 18856
+    },
+    "runtime/InfiniLM-offline/examples/songshan_h3/run_fl2va.py": {
+      "sha256": "f6ec7a4bc71fe4142efd18c6a95db06e9e0b58862c736824e73496968fdc88ba",
+      "bytes": 19840
+    },
+    "runtime/InfiniLM-offline/examples/minimax_h3.py": {
+      "sha256": "d744878f26759bc090a3e2ed2650f9f503dc717efafe50ddf4336b93f179f69d",
+      "bytes": 28216
+    },
+    "runtime/official_input_spec.json": {
+      "sha256": "840e1ec3845c1f34305792318d12ab2f379508b9588de3e3b39e933df55df185",
+      "bytes": 1110
+    },
+    "runtime/OFFICIAL_PROFILE_NOTICE.txt": {
+      "sha256": "2c5e3ec6a655d7fe0d51ed1350afe2d9631836e3e1387e14289626019a1767b0",
+      "bytes": 968
+    },
+    "recovery/run_h3_finals_recovered_v1.py": {
+      "sha256": "8d0258ab2bc982a9cb9f11af69588c05ef63f936747a2ec2b141549cbf24b1b5",
+      "bytes": 7252
+    },
+    "recovery/run_h3_finals_recovered_v1.sh": {
+      "sha256": "616bd36dd301afb4ab1f56dc339e44f0a992ddc56960b4e07d53e69f71212ac9",
+      "bytes": 8005
+    }
+  },
+  "public_source_paths": {
+    "runtime/h3_runtime_handoff.py": "examples/songshan_h3/runtime_handoff.py",
+    "runtime/InfiniLM-offline/examples/songshan_h3/run_fl2va.py": "examples/songshan_h3/run_fl2va.py",
+    "runtime/InfiniLM-offline/examples/minimax_h3.py": "examples/minimax_h3.py",
+    "runtime/official_input_spec.json": "examples/songshan_h3/official_input_spec.json",
+    "runtime/OFFICIAL_PROFILE_NOTICE.txt": "examples/songshan_h3/OFFICIAL_PROFILE_NOTICE.txt",
+    "recovery/run_h3_finals_recovered_v1.py": "examples/songshan_h3/recovered_runtime_runner.py",
+    "recovery/run_h3_finals_recovered_v1.sh": "examples/songshan_h3/recovered_runtime_runner.sh"
+  },
+  "full_official_generation_validated": false,
+  "compiled_libraries_included_or_modified": false
+}

@@ -1,0 +1,26 @@
+{
+  "profile": "official-fl2va-768x928-50steps-v1",
+  "width": 768,
+  "height": 928,
+  "steps": 50,
+  "num_frames": 124,
+  "seed": 42,
+  "fps": 24,
+  "prompt": "A dog falls asleep",
+  "first_frame": "Golde33443.jpg",
+  "first_frame_sha256": "1e71abf29876f248088a11211a350ed3d26a0c68aa34f6e45738771eb2d45a22",
+  "official_entry": {
+    "repository": "https://github.com/InfiniTensor/InfiniLM",
+    "commit": "65deb91f840ebaef752d028fad2f3217ce0950f4",
+    "path": "examples/minimax_h3.py",
+    "sha256_normalized_lf": "d744878f26759bc090a3e2ed2650f9f503dc717efafe50ddf4336b93f179f69d",
+    "file_unchanged": true
+  },
+  "precompiled_source_commits": {
+    "InfiniCore": "8122b87f3bcf3595b1db35ca1caeda8002cfc431",
+    "InfiniLM": "b158a88c7354701924a4a3fc0f35b513ed0f28e1",
+    "ninetoothed": "3d1b193060074c1fe50e690ebd88e3be6593fbb3"
+  },
+  "validation_scope": "Official configuration, original-source/input identity and argument rejection are CPU tested. Full-resolution 50-step generation and output similarity require separate validation.",
+  "historical_demo_profiles_are_not_official_benchmarks": true
+}

@@ -1,6 +1,8 @@
 # 嵩山杯 MiniMax-H3 FL2VA 复现
 
-这组脚本为单节点 8 张海光 `gfx936` 构建 FL2VA。模型、首帧、提示词、输出路径和生成配置由调用方传入。源码构建包含 InfiniCore、InfiniLM、九齿生成的 D72/D128/D64 注意力和 FP32/BF16 CAST，以及 InfiniCore 的注意力注册器。
+这组脚本为单节点 8 张海光 `gfx936` 构建 FL2VA。模型、首帧、提示词和输出路径由评测输入指定。正式生成固定为宽 768、高 928、50 步、124 帧、seed 42。源码构建包含 InfiniCore、InfiniLM、九齿生成的 D72/D128/D64 注意力和 FP32/BF16 CAST，以及 InfiniCore 的注意力注册器。
+
+官方入口 `examples/minimax_h3.py` 保持原样，基于官方提交 `65deb91f840ebaef752d028fad2f3217ce0950f4`；将换行统一为 LF 后的 SHA256 为 `d744878f26759bc090a3e2ed2650f9f503dc717efafe50ddf4336b93f179f69d`。启动脚本在加载模型和 GPU 库前核验该源码，并只提取其中的参数定义进行检查。过去的宽 576、高 384、10 步记录属于历史调试，不能作为官方规格的性能或正确性结果。
 
 ## 准备源码和依赖
 
@@ -45,15 +47,47 @@ python InfiniLM/examples/songshan_h3/build.py "${BUILD_ARGS[@]}" --stage backend
 
 ## 在八卡作业运行 FL2VA
 
-加载同一套 DTK 和 Python 环境。`MODEL`、`FIRST_FRAME`、`PROMPT`、`OUTPUT` 由评测输入指定，生成参数以评测用例为准。下例演示已测规格。
+加载同一套 DTK 和 Python 环境。`MODEL`、`FIRST_FRAME`、`PROMPT`、`OUTPUT` 必须使用评测提供的输入和目标路径。`768×928` 按宽×高解释，正式命令如下：
 
 ```bash
 python InfiniLM/examples/songshan_h3/run_fl2va.py \
   --build-dir "$BUILD_DIR" \
   --model-path "$MODEL" --first-frame "$FIRST_FRAME" \
   --text "$PROMPT" --output "$OUTPUT" \
-  --gpus 0,1,2,3,4,5,6,7 --width 576 --height 384 \
-  --num-frames 124 --steps 10 --seed 42
+  --gpus 0,1,2,3,4,5,6,7 --width 768 --height 928 \
+  --num-frames 124 --steps 50 --seed 42 \
+  --profile-json "${OUTPUT}.profile.json"
 ```
 
-启动脚本使用生成清单校验 AOT 库，并把生成参数交给本仓库的 `examples/minimax_h3.py fl2va`。评测时检查进程退出码、视频可解码、分辨率、帧数、帧率和音视频流。对指定的参考输出，可使用本仓库的 `examples/minimax_h3_compare.py` 进行对比。
+启动脚本拒绝不符合上述规格的参数，并禁止缩写参数名和重复的规格参数；省略规格参数时会显式补齐官方值。已明确给出的正确参数保持原样，不追加同名参数。所有其他参数由官方解析器检查，随后交给本仓库的 `examples/minimax_h3.py fl2va`。
+
+正式生成前校验构建清单及 AOT 库。每次运行在 `${OUTPUT}.run-spec.json` 保存完整生效参数、实际入口参数、官方源码哈希、首尾帧文件哈希、AOT 哈希及完成状态。可用 `--run-spec-json` 指定该记录路径；`--profile-json` 还保存同一配置和逐步计时。生成完成只表示入口执行完成，记录中的 `quality_validation` 始终为 `not_performed`，必须另外检查输出与官方参考结果。
+
+## 仅在 CPU 核验正式参数
+
+以下命令不需要构建产物，不加载模型、不启动 GPU。它检查参数策略及官方源码哈希，打印补齐后的实际参数；不检查模型、输入图像内容或视频质量。
+
+```bash
+python InfiniLM/examples/songshan_h3/run_fl2va.py --validate-only \
+  --model-path "$MODEL" --first-frame "$FIRST_FRAME" \
+  --text "$PROMPT" --output "$OUTPUT" --gpus 0,1,2,3,4,5,6,7
+```
+
+正式验收还需要在官方规格下实际生成视频，检查进程退出码、视频可解码、宽 768、高 928、124 帧、帧率和音视频流，并使用 `examples/minimax_h3_compare.py` 与指定的官方参考输出比较。参数核验通过不能替代该验收；此次修复没有执行 GPU 生成或宣称相似度达标。
+
+## 修复已恢复的历史运行包
+
+`h3-runtime-20261113_073746.tar.gz` 是历史备份，其中外围交接入口仍包含 576×384、10 步的调试参数。它不能直接作为正式评测入口。本仓库保留原始 `examples/minimax_h3.py`，修复交接程序和优化启动器；不修改算子动态库，不需要重新编译。
+
+使用包含本修复的完整 commit SHA 下载对应修复文件，先在 CPU 上执行：
+
+```bash
+SOURCE_REF="$(git -C InfiniLM rev-parse HEAD)"
+python3 InfiniLM/examples/songshan_h3/apply_official_defaults.py \
+  --runtime-root "$IFAB_AFS_HOME/h3-finals-recovery/h3-runtime" \
+  --source-ref "$SOURCE_REF"
+```
+
+脚本核验下载文件、原始官方入口、首帧及 5 个 AOT 库的哈希，备份被替换的旧文件，并检查实际解析出的正式参数。验证失败会尝试回滚。成功报告 `OFFICIAL_INPUT_DEFAULTS_PASS` 和 `AOT_LIBRARIES_UNCHANGED`，同时明确报告 `CPU_VALIDATION_ONLY no video generated`。它不安装驱动、不加载模型、不启动视频生成。
+
+修复后的交接程序会在视频旁保存 `run_spec.json`。视频验收必须同时读取该记录，以核对仅靠视频元数据无法验证的步数和种子。原始压缩包及旧 Word/PDF 交接说明不会因此自动更新，旧调试耗时也不能作为正式规格下的性能结果。
