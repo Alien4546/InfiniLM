@@ -91,3 +91,5 @@ python3 InfiniLM/examples/songshan_h3/apply_official_defaults.py \
 脚本核验下载文件、原始官方入口、首帧及 5 个 AOT 库的哈希，备份被替换的旧文件，并检查实际解析出的正式参数。验证失败会尝试回滚。成功报告 `OFFICIAL_INPUT_DEFAULTS_PASS` 和 `AOT_LIBRARIES_UNCHANGED`，同时明确报告 `CPU_VALIDATION_ONLY no video generated`。它不安装驱动、不加载模型、不启动视频生成。
 
 修复后的交接程序会在视频旁保存 `run_spec.json`。视频验收必须同时读取该记录，以核对仅靠视频元数据无法验证的步数和种子。原始压缩包及旧 Word/PDF 交接说明不会因此自动更新，旧调试耗时也不能作为正式规格下的性能结果。
+
+如果新平台在导入 `httpcore` 时无法读取系统 `h2` 包，可离线运行 `fix_http2_support.py`。该文件内含经 PyPI SHA256 核验的 h2 4.3.0、hpack 4.1.0 和 hyperframe 6.1.0，只安装到已有运行包的 `deps/support_v1`，不修改生成入口、官方参数或 AOT 库。它随后启动独立进程，检查 HTTP/Hugging Face、Qwen3-VL 和 H3 的 Python 导入链，记录结果；通过后再运行原来的八卡入口。此检查不加载模型权重或生成视频。
