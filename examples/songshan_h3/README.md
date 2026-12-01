@@ -1,3 +1,28 @@
+# Finals selected profile
+
+The unified submission entry is https://github.com/Alien4546/songshan-h3-final at
+`101a7f4261076df09daf5d21de193aa056f52bd9`. It includes the exact selected userspace
+runtime and additional Python dependencies. Its official-platform full video
+validation is recorded separately from source-builder validation.
+
+This component branch now selects H3 D128 M128/N16 and VAE D64 M128/N32,
+with four warps and one stage; D72 and CAST remain at the working profile.
+The VAE processor resolves its launcher from the selected library filename.
+`final_selected_profile.json` records the selected kernel names, numerical binary
+hashes and source provenance. `selected_sources/` retains the actual DSL,
+generated C++ launchers with embedded selected GPU code objects, and headers.
+
+The source builder now registers the D128 launcher directly. The unified runtime
+uses a small compatibility symbol adapter for its existing registrar; both invoke
+the same selected numerical kernel. This source update does not replace the
+pinned runtime. GPU regeneration/full source rebuild for this branch revision has
+not been rerun; the following build instructions describe the source path.
+
+The official `examples/minimax_h3.py` remains byte-for-byte unchanged in this
+update. Width768, height928,50 steps,124 frames,seed42 and24FPS remain mandatory.
+
+---
+
 # 嵩山杯 MiniMax-H3 FL2VA 复现
 
 这组脚本为单节点 8 张海光 `gfx936` 构建 FL2VA。模型、首帧、提示词和输出路径由评测输入指定。正式生成固定为宽 768、高 928、50 步、124 帧、seed 42。源码构建包含 InfiniCore、InfiniLM、九齿生成的 D72/D128/D64 注意力和 FP32/BF16 CAST，以及 InfiniCore 的注意力注册器。

@@ -16,8 +16,8 @@ LM_DIR = HERE.parents[1]
 TRITON_VERSION = "3.5.1+das.opt1.dtk2604.torch290"
 AOT_PATHS = {
     "d72": "attention72/h3_nt_mha_bf16_d72_fp32math.so",
-    "d128": "attention128/h3_nt_mha_bf16_d128_bm32.so",
-    "d64": "attention64/h3_nt_mha_bf16_d64_fp32math.so",
+    "d128": "attention128/h3_nt_mha_bf16_d128_bm128_bn16_round8.so",
+    "d64": "attention64/h3_nt_mha_bf16_d64_bm128_round1.so",
     "cast": "cast/libsongshan_nt_cast.so",
 }
 

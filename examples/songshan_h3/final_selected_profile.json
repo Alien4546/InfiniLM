@@ -1,0 +1,51 @@
+{
+  "target": "gfx936",
+  "main_repository": "https://github.com/Alien4546/songshan-h3-final",
+  "validated_delivery_commit": "101a7f4261076df09daf5d21de193aa056f52bd9",
+  "official_spec": {
+    "width": 768,
+    "height": 928,
+    "steps": 50,
+    "num_frames": 124,
+    "seed": 42,
+    "fps": 24
+  },
+  "selected_attention": {
+    "d72": {
+      "M": 16,
+      "N": 32,
+      "warps": 4,
+      "stages": 1
+    },
+    "d128": {
+      "M": 128,
+      "N": 16,
+      "warps": 4,
+      "stages": 1,
+      "kernel": "h3_nt_mha_bf16_d128_bm128_bn16_round8",
+      "binary_sha256": "b026e10b4b66ee3144a25c3a6f2ec365361f4292674d015d6cad7fece41e62ac"
+    },
+    "d64": {
+      "M": 128,
+      "N": 32,
+      "warps": 4,
+      "stages": 1,
+      "kernel": "h3_nt_mha_bf16_d64_bm128_round1",
+      "binary_sha256": "f12d4905d538f98477e8bdad5557957622d4108b7e039fa2f36dda47703046b3"
+    }
+  },
+  "source_files_sha256": {
+    "selected_sources/attention128/attention_fp32math_dsl.py": "878f9b6c799b5453b5cb6b98d6862b0da02dc02d5863fd881061add30b7dd440",
+    "selected_sources/attention128/bm128_host_symbol_adapter.cpp": "fc23c4567750125bf2b8dffada9a44ffe69c5b9fe2950b95290fbf7899d5f092",
+    "selected_sources/attention128/h3_nt_mha_bf16_d128_bm128_bn16_round8.cpp": "0710251728c5548c2d649b4f099557191a4ea734b25539d9142b886892a15c88",
+    "selected_sources/attention128/h3_nt_mha_bf16_d128_bm128_bn16_round8.generic_i64.cpp": "f90d81368aeb82a469e507f7a111a2955c7b222497b7dfba004091266c62691e",
+    "selected_sources/attention128/h3_nt_mha_bf16_d128_bm128_bn16_round8.h": "d5492fe0c251fc85ca85d1ce5a5bd842ab5a5a1fcddb1dc8d3508e1178f9ff5e",
+    "selected_sources/attention128/ninetoothed.h": "b5bfa60eba71e7ae49fa4bfbcdbb0d7d17220c405ec71314fd875f6a765038ee",
+    "selected_sources/attention64/attention_fp32math_dsl.py": "878f9b6c799b5453b5cb6b98d6862b0da02dc02d5863fd881061add30b7dd440",
+    "selected_sources/attention64/h3_nt_mha_bf16_d64_bm128_round1.cpp": "cd9a2e697bb929e72bdb1dcd0e015f75e5fca06ea80c4b8c9da1a1564fcc5aca",
+    "selected_sources/attention64/h3_nt_mha_bf16_d64_bm128_round1.generic_i64.cpp": "19bf0ebc2945f54eb7e6ca9130e30f292ae939e0e7ce7eefa3323fea06c70000",
+    "selected_sources/attention64/h3_nt_mha_bf16_d64_bm128_round1.h": "8251917faa9d3b05edeacc847b36baa1fe4b2d65ae1ee633ac809d371e461d47",
+    "selected_sources/attention64/ninetoothed.h": "b5bfa60eba71e7ae49fa4bfbcdbb0d7d17220c405ec71314fd875f6a765038ee"
+  },
+  "scope": "Source builder updated to selected finals tiling and direct kernel symbols. Regeneration on matching DTK/Triton toolchain has not been rerun for this commit. The main repository contains the exact selected prebuilt runtime; use its entry for submission reproduction."
+}

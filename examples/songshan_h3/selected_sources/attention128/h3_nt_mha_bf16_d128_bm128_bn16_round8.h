@@ -1,0 +1,12 @@
+#ifndef NINETOOTHED_H3_NT_MHA_BF16_D128_BM128_BN16_ROUND8_H
+#define NINETOOTHED_H3_NT_MHA_BF16_D128_BM128_BN16_ROUND8_H
+
+#include "ninetoothed.h"
+
+#ifdef __cplusplus
+extern "C" NineToothedResult launch_h3_nt_mha_bf16_d128_bm128_bn16_round8(NineToothedStream stream, NineToothedTensor ninetoothed_tensor_0, NineToothedTensor ninetoothed_tensor_1, NineToothedTensor ninetoothed_tensor_2, NineToothedTensor ninetoothed_tensor_3, NineToothedTensor ninetoothed_tensor_10, NineToothedTensor ninetoothed_tensor_9, NineToothedTensor ninetoothed_tensor_4, NineToothedTensor ninetoothed_tensor_11, NineToothedTensor ninetoothed_tensor_12);
+#else
+NineToothedResult launch_h3_nt_mha_bf16_d128_bm128_bn16_round8(NineToothedStream stream, NineToothedTensor ninetoothed_tensor_0, NineToothedTensor ninetoothed_tensor_1, NineToothedTensor ninetoothed_tensor_2, NineToothedTensor ninetoothed_tensor_3, NineToothedTensor ninetoothed_tensor_10, NineToothedTensor ninetoothed_tensor_9, NineToothedTensor ninetoothed_tensor_4, NineToothedTensor ninetoothed_tensor_11, NineToothedTensor ninetoothed_tensor_12);
+#endif
+
+#endif

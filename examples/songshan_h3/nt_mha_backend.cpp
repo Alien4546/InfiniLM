@@ -135,7 +135,7 @@ void install() {
     }
 
     constexpr const char *path_vars[] = {"SONGSHAN_NT_MHA_D72_LIBRARY", "SONGSHAN_NT_MHA_D128_LIBRARY"};
-    constexpr const char *symbols[] = {"launch_h3_nt_mha_bf16_d72_fp32math", "launch_h3_nt_mha_bf16_d128_bm32"};
+    constexpr const char *symbols[] = {"launch_h3_nt_mha_bf16_d72_fp32math", "launch_h3_nt_mha_bf16_d128_bm128_bn16_round8"};
     std::array<Kernel, 2> loaded;
     try {
         for (std::size_t i = 0; i < loaded.size(); ++i) {

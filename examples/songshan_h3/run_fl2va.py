@@ -235,7 +235,7 @@ class TensorArg(ctypes.Structure):
 
 def install_vae_attention(torch, vae_module, path):
     library = ctypes.CDLL(str(path))
-    launch = library.launch_h3_nt_mha_bf16_d64_fp32math
+    launch = getattr(library, "launch_" + Path(path).stem)
     launch.restype = ctypes.c_int
     launch.argtypes = [ctypes.c_void_p] + [TensorArg] * 9
     first_call = True

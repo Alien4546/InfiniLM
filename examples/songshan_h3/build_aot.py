@@ -20,13 +20,13 @@ from pathlib import Path
 
 TARGET = "gfx936"
 ATTENTION_KERNELS = (
-    (72, 16, "h3_nt_mha_bf16_d72_fp32math"),
-    (128, 32, "h3_nt_mha_bf16_d128_bm32"),
-    (64, 16, "h3_nt_mha_bf16_d64_fp32math"),
+    (72, 16, 32, "h3_nt_mha_bf16_d72_fp32math"),
+    (128, 128, 16, "h3_nt_mha_bf16_d128_bm128_bn16_round8"),
+    (64, 128, 32, "h3_nt_mha_bf16_d64_bm128_round1"),
 )
 LIBRARIES = {
     f"d{head_dim}": f"attention{head_dim}/{kernel}.so"
-    for head_dim, _, kernel in ATTENTION_KERNELS
+    for head_dim, _, _, kernel in ATTENTION_KERNELS
 }
 LIBRARIES["cast"] = "cast/libsongshan_nt_cast.so"
 CAST_HEADER = "cast/ninetoothed.h"
@@ -209,14 +209,14 @@ def load_dsl(path, source):
     return module
 
 
-def build_attention(nt, aot, output, head_dim, block_size_m, name):
+def build_attention(nt, aot, output, head_dim, block_size_m, block_size_n, name):
     from ntops.kernels.scaled_dot_product_attention import premake
 
     output.mkdir()
     aot._HEADER_PATH = output / "ninetoothed.h"
     arrange, application, tensors = premake(
         False, emb_dim=head_dim, is_causal=False, with_attn_mask=False,
-        causal_variant=1, dtype=nt.bfloat16, block_size_m=block_size_m, block_size_n=32,
+        causal_variant=1, dtype=nt.bfloat16, block_size_m=block_size_m, block_size_n=block_size_n,
     )
     # Preserve the FP64 scalar in the host ABI, but use FP32 inside the DSL.
     source = replace_once(
@@ -338,9 +338,9 @@ def build(output, dtk_root, scratch_parent):
         nt, aot = configure_offline_toolchain(scratch)
         staged = scratch / "artifacts"
         staged.mkdir()
-        for head_dim, block_size_m, name in ATTENTION_KERNELS:
+        for head_dim, block_size_m, block_size_n, name in ATTENTION_KERNELS:
             library = staged / LIBRARIES[f"d{head_dim}"]
-            sources = build_attention(nt, aot, library.parent, head_dim, block_size_m, name)
+            sources = build_attention(nt, aot, library.parent, head_dim, block_size_m, block_size_n, name)
             link_library(sources, library, compiler, hip_include, hip_lib)
 
         library = staged / LIBRARIES["cast"]
